@@ -1,0 +1,164 @@
+{
+  "agent_name": "Code Review Manager",
+  "agent_id": "699961ab0fc64800c899bac1",
+  "description": "Coordinates the PR review workflow by routing PR data to sub-agents and aggregating their findings into a unified actionable review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "review_id": "string",
+    "repository": "string",
+    "pr_number": "string",
+    "review_status": "string",
+    "code_quality": {
+      "style_violations": [
+        {
+          "file": "string",
+          "line": "number",
+          "rule": "string",
+          "severity": "string",
+          "message": "string",
+          "suggestion": "string"
+        }
+      ],
+      "complexity_score": "number",
+      "maintainability_rating": "string",
+      "best_practices_summary": "string",
+      "overall_quality_grade": "string"
+    },
+    "bug_detection": {
+      "bugs": [
+        {
+          "file": "string",
+          "line": "number",
+          "type": "string",
+          "severity": "string",
+          "description": "string",
+          "fix_suggestion": "string"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "file": "string",
+          "line": "number",
+          "type": "string",
+          "severity": "string",
+          "description": "string",
+          "remediation": "string"
+        }
+      ],
+      "edge_cases": [
+        {
+          "file": "string",
+          "description": "string",
+          "impact": "string"
+        }
+      ],
+      "risk_level": "string",
+      "total_issues": "number"
+    },
+    "feedback_synthesis": {
+      "summary": "string",
+      "priority_issues": [
+        {
+          "rank": "number",
+          "category": "string",
+          "severity": "string",
+          "title": "string",
+          "description": "string",
+          "file": "string",
+          "line": "number",
+          "suggested_fix": "string"
+        }
+      ],
+      "approval_recommendation": "string",
+      "action_items": [
+        "string"
+      ],
+      "stats": {
+        "critical_count": "number",
+        "warning_count": "number",
+        "info_count": "number",
+        "total_files_affected": "number"
+      }
+    }
+  },
+  "example_response": {
+    "review_id": "sample string",
+    "repository": "sample string",
+    "pr_number": "sample string",
+    "review_status": "sample string",
+    "code_quality": {
+      "style_violations": [
+        {
+          "file": "sample string",
+          "line": 0,
+          "rule": "sample string",
+          "severity": "sample string",
+          "message": "sample string",
+          "suggestion": "sample string"
+        }
+      ],
+      "complexity_score": 0,
+      "maintainability_rating": "sample string",
+      "best_practices_summary": "sample string",
+      "overall_quality_grade": "sample string"
+    },
+    "bug_detection": {
+      "bugs": [
+        {
+          "file": "sample string",
+          "line": 0,
+          "type": "sample string",
+          "severity": "sample string",
+          "description": "sample string",
+          "fix_suggestion": "sample string"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "file": "sample string",
+          "line": 0,
+          "type": "sample string",
+          "severity": "sample string",
+          "description": "sample string",
+          "remediation": "sample string"
+        }
+      ],
+      "edge_cases": [
+        {
+          "file": "sample string",
+          "description": "sample string",
+          "impact": "sample string"
+        }
+      ],
+      "risk_level": "sample string",
+      "total_issues": 0
+    },
+    "feedback_synthesis": {
+      "summary": "sample string",
+      "priority_issues": [
+        {
+          "rank": 0,
+          "category": "sample string",
+          "severity": "sample string",
+          "title": "sample string",
+          "description": "sample string",
+          "file": "sample string",
+          "line": 0,
+          "suggested_fix": "sample string"
+        }
+      ],
+      "approval_recommendation": "sample string",
+      "action_items": [
+        "sample string"
+      ],
+      "stats": {
+        "critical_count": 0,
+        "warning_count": 0,
+        "info_count": 0,
+        "total_files_affected": 0
+      }
+    }
+  }
+}

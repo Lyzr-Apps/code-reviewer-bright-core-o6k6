@@ -1,0 +1,70 @@
+{
+  "agent_name": "Bug Detection Agent",
+  "agent_id": "69996160730bbd74d53e89ec",
+  "description": "Identifies potential bugs, security vulnerabilities, edge cases, and logical errors in the PR diff",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "bugs": [
+      {
+        "file": "string",
+        "line": "number",
+        "type": "string",
+        "severity": "string",
+        "description": "string",
+        "fix_suggestion": "string"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "file": "string",
+        "line": "number",
+        "type": "string",
+        "severity": "string",
+        "description": "string",
+        "remediation": "string"
+      }
+    ],
+    "edge_cases": [
+      {
+        "file": "string",
+        "description": "string",
+        "impact": "string"
+      }
+    ],
+    "risk_level": "string",
+    "total_issues": "number"
+  },
+  "example_response": {
+    "bugs": [
+      {
+        "file": "src/api/handler.ts",
+        "line": 87,
+        "type": "null-reference",
+        "severity": "high",
+        "description": "Potential null reference when accessing user.profile without null check",
+        "fix_suggestion": "Add optional chaining: user?.profile or a null guard before access"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "file": "src/api/query.ts",
+        "line": 23,
+        "type": "sql-injection",
+        "severity": "critical",
+        "description": "User input directly interpolated into SQL query string",
+        "remediation": "Use parameterized queries instead of string interpolation"
+      }
+    ],
+    "edge_cases": [
+      {
+        "file": "src/utils/parser.ts",
+        "description": "Empty input string not handled in parse function",
+        "impact": "Function throws unhandled exception on empty input"
+      }
+    ],
+    "risk_level": "High",
+    "total_issues": 3
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "agent_name": "Code Quality Analyzer",
+  "agent_id": "699961601b86f70befdb23b7",
+  "description": "Analyzes code for style violations, complexity, maintainability, and adherence to best practices",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "style_violations": [
+      {
+        "file": "string",
+        "line": "number",
+        "rule": "string",
+        "severity": "string",
+        "message": "string",
+        "suggestion": "string"
+      }
+    ],
+    "complexity_score": "number",
+    "maintainability_rating": "string",
+    "best_practices_summary": "string",
+    "overall_quality_grade": "string"
+  },
+  "example_response": {
+    "style_violations": [
+      {
+        "file": "src/utils/parser.ts",
+        "line": 42,
+        "rule": "naming-convention",
+        "severity": "warning",
+        "message": "Variable name 'x' is not descriptive",
+        "suggestion": "Rename to a descriptive name like 'parsedToken'"
+      }
+    ],
+    "complexity_score": 6,
+    "maintainability_rating": "Good",
+    "best_practices_summary": "Code follows most best practices with minor naming convention issues.",
+    "overall_quality_grade": "B"
+  }
+}

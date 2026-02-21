@@ -1,0 +1,73 @@
+{
+  "workflow_name": "AI Code Review Agent",
+  "created_at": "2026-02-21",
+  "agents": {
+    "code_quality_analyzer": {
+      "agent_id": "699961601b86f70befdb23b7",
+      "name": "Code Quality Analyzer",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "parent": "699961ab0fc64800c899bac1"
+    },
+    "bug_detection_agent": {
+      "agent_id": "69996160730bbd74d53e89ec",
+      "name": "Bug Detection Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "parent": "699961ab0fc64800c899bac1"
+    },
+    "feedback_synthesis_agent": {
+      "agent_id": "699961608cfc4d116987bcab",
+      "name": "Feedback Synthesis Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.3,
+      "top_p": 1,
+      "parent": "699961ab0fc64800c899bac1"
+    },
+    "code_review_manager": {
+      "agent_id": "699961ab0fc64800c899bac1",
+      "name": "Code Review Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [
+        "699961601b86f70befdb23b7",
+        "69996160730bbd74d53e89ec",
+        "699961608cfc4d116987bcab"
+      ],
+      "tools": [
+        {
+          "tool_name": "github",
+          "tool_source": "composio",
+          "action_names": ["GITHUB_CREATE_AN_ISSUE_COMMENT"]
+        }
+      ]
+    },
+    "integration_report_agent": {
+      "agent_id": "6999618ca4f57aa46126cc0f",
+      "name": "Integration Report Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1
+    }
+  },
+  "agent_ids": [
+    "699961601b86f70befdb23b7",
+    "69996160730bbd74d53e89ec",
+    "699961608cfc4d116987bcab",
+    "699961ab0fc64800c899bac1",
+    "6999618ca4f57aa46126cc0f"
+  ]
+}

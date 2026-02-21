@@ -1,0 +1,63 @@
+{
+  "agent_name": "Integration Report Agent",
+  "agent_id": "6999618ca4f57aa46126cc0f",
+  "description": "Generates integration and deployment readiness reports summarizing review history, bug trends, and code quality metrics over time",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "generated_at": "string",
+    "period": "string",
+    "total_reviews": "number",
+    "deployment_readiness": "string",
+    "bug_trends": [
+      {
+        "category": "string",
+        "count": "number",
+        "trend": "string"
+      }
+    ],
+    "quality_metrics": {
+      "avg_complexity_score": "number",
+      "avg_quality_grade": "string",
+      "most_common_issues": ["string"],
+      "improvement_areas": ["string"]
+    },
+    "review_efficiency": {
+      "avg_review_time": "string",
+      "issues_caught_per_review": "number",
+      "false_positive_rate": "string"
+    },
+    "recommendations": ["string"]
+  },
+  "example_response": {
+    "report_title": "Integration & Deployment Readiness Report - Q1 2026",
+    "generated_at": "2026-02-21T12:00:00Z",
+    "period": "2026-01-01 to 2026-02-21",
+    "total_reviews": 47,
+    "deployment_readiness": "Conditional",
+    "bug_trends": [
+      { "category": "security", "count": 5, "trend": "decreasing" },
+      { "category": "logic", "count": 12, "trend": "stable" },
+      { "category": "style", "count": 34, "trend": "decreasing" },
+      { "category": "performance", "count": 8, "trend": "increasing" }
+    ],
+    "quality_metrics": {
+      "avg_complexity_score": 5.2,
+      "avg_quality_grade": "B",
+      "most_common_issues": ["naming-convention", "missing-null-check", "unused-imports"],
+      "improvement_areas": ["Error handling", "Test coverage", "Documentation"]
+    },
+    "review_efficiency": {
+      "avg_review_time": "12 minutes",
+      "issues_caught_per_review": 3.4,
+      "false_positive_rate": "8%"
+    },
+    "recommendations": [
+      "Implement automated linting to reduce style violations",
+      "Add mandatory null-check patterns to code standards",
+      "Increase unit test coverage from 65% to 80%"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "agent_name": "Feedback Synthesis Agent",
+  "agent_id": "699961608cfc4d116987bcab",
+  "description": "Combines analysis from Code Quality and Bug Detection agents into structured, prioritized, actionable developer feedback",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": "string",
+    "priority_issues": [
+      {
+        "rank": "number",
+        "category": "string",
+        "severity": "string",
+        "title": "string",
+        "description": "string",
+        "file": "string",
+        "line": "number",
+        "suggested_fix": "string"
+      }
+    ],
+    "approval_recommendation": "string",
+    "action_items": ["string"],
+    "stats": {
+      "critical_count": "number",
+      "warning_count": "number",
+      "info_count": "number",
+      "total_files_affected": "number"
+    }
+  },
+  "example_response": {
+    "summary": "PR introduces moderate risk with 1 critical SQL injection vulnerability and 2 style issues. Recommend changes before merge.",
+    "priority_issues": [
+      {
+        "rank": 1,
+        "category": "security",
+        "severity": "critical",
+        "title": "SQL Injection in query handler",
+        "description": "User input directly interpolated into SQL query",
+        "file": "src/api/query.ts",
+        "line": 23,
+        "suggested_fix": "Use parameterized queries instead of string interpolation"
+      }
+    ],
+    "approval_recommendation": "Request Changes",
+    "action_items": [
+      "Fix SQL injection vulnerability in src/api/query.ts:23",
+      "Add null check for user.profile in src/api/handler.ts:87",
+      "Handle empty input edge case in src/utils/parser.ts"
+    ],
+    "stats": {
+      "critical_count": 1,
+      "warning_count": 1,
+      "info_count": 1,
+      "total_files_affected": 3
+    }
+  }
+}
